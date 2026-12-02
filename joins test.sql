@@ -39,11 +39,8 @@ SELECT * FROM departments;
 SELECT * FROM employees;
 
 
--- ==========================================
 -- QUESTION 01
--- Employees who belong to a department
--- INNER JOIN
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -55,9 +52,7 @@ INNER JOIN departments d
 
 -- ==========================================
 -- QUESTION 02
--- Every employee including those without department
--- LEFT JOIN
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -69,9 +64,7 @@ LEFT JOIN departments d
 
 -- ==========================================
 -- QUESTION 03
--- Every department including empty departments
--- LEFT JOIN
--- ==========================================
+
 
 SELECT
     d.department_name,
@@ -83,8 +76,7 @@ LEFT JOIN employees e
 
 -- ==========================================
 -- QUESTION 04
--- Employees without assigned department
--- ==========================================
+
 
 SELECT
     e.employee_id,
@@ -97,8 +89,7 @@ WHERE d.department_id IS NULL;
 
 -- ==========================================
 -- QUESTION 05
--- Departments having no employees
--- ==========================================
+
 
 SELECT
     d.department_id,
@@ -111,8 +102,7 @@ WHERE e.employee_id IS NULL;
 
 -- ==========================================
 -- QUESTION 06
--- Employees working in Noida departments
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -126,8 +116,7 @@ WHERE d.location = 'Noida';
 
 -- ==========================================
 -- QUESTION 07
--- IT employees earning more than 55000
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -142,9 +131,7 @@ AND e.salary > 55000;
 
 -- ==========================================
 -- QUESTION 08
--- Employee names, department names and salaries
--- Highest salary first
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -158,9 +145,7 @@ ORDER BY e.salary DESC;
 
 -- ==========================================
 -- QUESTION 09
--- Every possible employee-department pairing
--- CROSS JOIN
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -171,9 +156,7 @@ CROSS JOIN departments d;
 
 -- ==========================================
 -- QUESTION 10
--- All employees and departments
--- FULL OUTER JOIN simulation in MySQL
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -194,9 +177,7 @@ RIGHT JOIN departments d
 
 -- ==========================================
 -- QUESTION 11
--- Count employees in each department
--- Including empty departments
--- ==========================================
+
 
 SELECT
     d.department_name,
@@ -211,9 +192,6 @@ GROUP BY
 
 -- ==========================================
 -- QUESTION 12
--- Total salary expense of each department
--- Show zero for empty departments
--- ==========================================
 
 SELECT
     d.department_name,
@@ -228,9 +206,7 @@ GROUP BY
 
 -- ==========================================
 -- QUESTION 13
--- Departments having at least two employees
--- GROUP BY and HAVING
--- ==========================================
+
 
 SELECT
     d.department_name,
@@ -246,8 +222,7 @@ HAVING COUNT(e.employee_id) >= 2;
 
 -- ==========================================
 -- QUESTION 14
--- Average salary of each department
--- ==========================================
+
 
 SELECT
     d.department_name,
@@ -262,9 +237,7 @@ GROUP BY
 
 -- ==========================================
 -- QUESTION 15
--- Highest-paid employee in each department
--- Including ties
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -282,8 +255,7 @@ WHERE e.salary = (
 
 -- ==========================================
 -- QUESTION 16
--- Employees earning more than department average
--- ==========================================
+
 
 SELECT
     e.employee_name,
@@ -301,9 +273,7 @@ WHERE e.salary > (
 
 -- ==========================================
 -- QUESTION 17
--- Every employee with manager name
--- SELF JOIN
--- ==========================================
+
 
 SELECT
     e.employee_name AS employee_name,
@@ -315,9 +285,7 @@ LEFT JOIN employees m
 
 -- ==========================================
 -- QUESTION 18
--- Employee pairs working in same department
--- No duplicate or reversed pairs
--- ==========================================
+
 
 SELECT
     e1.employee_name AS employee1,
@@ -331,9 +299,7 @@ INNER JOIN employees e2
 
 -- ==========================================
 -- QUESTION 19
--- All departments and employees earning above 50000
--- Retain departments without qualifying employees
--- ==========================================
+
 
 SELECT
     d.department_name,
@@ -347,9 +313,7 @@ LEFT JOIN employees e
 
 -- ==========================================
 -- QUESTION 20
--- Managers with at least two direct reports
--- SELF JOIN, GROUP BY and HAVING
--- ==========================================
+
 
 SELECT
     m.employee_name AS manager_name,
